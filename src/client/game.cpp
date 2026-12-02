@@ -862,10 +862,18 @@ void Game::useWith(const ItemPtr& item, const ThingPtr& toThing)
     if(!pos.isValid()) // virtual item
         pos = Position(0xFFFF, 0, 0); // means that is an item in inventory
 
-    if(toThing->isCreature())
+    if(toThing->isCreature() && !useOnCreatureTile(toThing))
         m_protocolGame->sendUseOnCreature(pos, item->getId(), item->getStackPos(), toThing->getId());
     else
         m_protocolGame->sendUseItemWith(pos, item->getId(), item->getStackPos(), toThing->getPosition(), toThing->getId(), toThing->getStackPos());
+}
+
+bool Game::useOnCreatureTile(const ThingPtr& creature)
+{
+    // The 7.6 client used a rune on a creature through its tile (0x83, like any "use with");
+    // the battle list opcode (0x84) only came from the battle window, and 7.6 servers
+    // reject it for players, so healing yourself or another player would silently fail.
+    return m_clientVersion <= 760 && creature->getPosition().isValid();
 }
 
 void Game::useInventoryItemWith(int itemId, const ThingPtr& toThing)
@@ -875,7 +883,7 @@ void Game::useInventoryItemWith(int itemId, const ThingPtr& toThing)
 
     Position pos = Position(0xFFFF, 0, 0); // means that is a item in inventory
 
-    if(toThing->isCreature())
+    if(toThing->isCreature() && !useOnCreatureTile(toThing))
         m_protocolGame->sendUseOnCreature(pos, itemId, 0, toThing->getId());
     else
         m_protocolGame->sendUseItemWith(pos, itemId, 0, toThing->getPosition(), toThing->getId(), toThing->getStackPos());

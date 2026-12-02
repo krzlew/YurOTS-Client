@@ -181,6 +181,7 @@ public:
     void useWith(const ItemPtr& item, const ThingPtr& toThing);
     void useInventoryItem(int itemId);
     void useInventoryItemWith(int itemId, const ThingPtr& toThing);
+    bool useOnCreatureTile(const ThingPtr& creature);
     ItemPtr findItemInContainers(uint itemId, int subType);
 
     // container related
