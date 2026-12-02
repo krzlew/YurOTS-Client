@@ -192,7 +192,7 @@ message(STATUS "Build revision: ${BUILD_REVISION}")
 add_definitions(-D"BUILD_REVISION=\\\"${BUILD_REVISION}\\\"")
 
 # find boost
-set(REQUIRED_BOOST_COMPONENTS system thread filesystem)
+set(REQUIRED_BOOST_COMPONENTS thread filesystem)
 if(WIN32)
     set(Boost_THREADAPI win32)
     set(framework_DEFINITIONS ${framework_DEFINITIONS} -DBOOST_THREAD_USE_LIB) # fix boost thread linkage
@@ -207,9 +207,6 @@ if(LUAJIT)
     set(LUA_INCLUDE_DIR ${LUAJIT_INCLUDE_DIR})
     set(LUA_LIBRARY ${LUAJIT_LIBRARY})
 
-    if(APPLE)
-      set(CMAKE_CXX_LINK_FLAGS "${CMAKE_CXX_LINK_FLAGS} -pagezero_size 10000 -image_base 100000000")
-    endif()
 else()
     find_package(Lua REQUIRED)
 endif()
@@ -314,8 +311,8 @@ if(FRAMEWORK_GRAPHICS)
         ## TODO: CMake Documentation says that this is not the right
         # Thing for Mac OS X, but it works for now.
         if(APPLE)
-            include_directories(/usr/X11R6/include/)
-            link_directories(/usr/X11R6/lib/)
+            include_directories(/opt/X11/include/ ${GLEW_INCLUDE_DIRS})
+            link_directories(/opt/X11/lib/)
             SET(OPENGL_LIBRARIES GL)
         else()
             find_package(OpenGL REQUIRED)

@@ -1,3 +1,4 @@
+#include <climits>
 /*
  * This is the bit32 library from lua 5.2.0, backported to
  * lua 5.1.4.
