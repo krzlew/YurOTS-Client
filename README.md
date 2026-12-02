@@ -1,7 +1,6 @@
 # YurOTS Client
 
-The game client for [YurOTS Reforged](https://github.com/krzlew/YurOTS-Reforged), a Tibia 7.6 server,
-and eventually the official client for ots.htsh.pl.
+The game client for [YurOTS Reforged](https://github.com/krzlew/YurOTS-Reforged), a Tibia 7.6 server.
 
 It is based on [OTClient](https://github.com/edubart/otclient) by edubart (MIT license, full history kept),
 with the classic interface and no bot. Changes on top of upstream:
