@@ -1,3 +1,34 @@
+# YurOTS Client
+
+The game client for [YurOTS Reforged](https://github.com/krzlew/YurOTS-Reforged), a Tibia 7.6 server,
+and eventually the official client for ots.htsh.pl.
+
+It is based on [OTClient](https://github.com/edubart/otclient) by edubart (MIT license, full history kept),
+with the classic interface and no bot. Changes on top of upstream:
+
+- Builds on macOS (Apple Silicon) with current Homebrew Boost and XQuartz.
+- Fixes a startup crash with current LuaJIT, which runs `__gc` finalizers on another `lua_State`.
+- The login screen defaults to protocol 7.60 and `127.0.0.1:7171`.
+
+## Building on macOS
+
+Needs Homebrew, XQuartz (`brew install --cask xquartz`), and `Tibia.dat`/`Tibia.spr` from a 7.60 client.
+Those are CipSoft's files and are not in this repository (`data/things/*/` is ignored by git).
+
+```sh
+./build-macos.sh "/path/to/dir with Tibia.dat and Tibia.spr"
+./otclient
+```
+
+Log in with an account from the server (the sample one is `111111` / `tibia`).
+
+**WASD walking:** click the chat on/off button at the left of the console tabs to turn chat off. Then WASD walks
+(Q/E/Z/C diagonally), and Enter, Space or Esc turns chat back on.
+
+---
+
+## Upstream OTClient README
+
 [![Build Status](https://github.com/edubart/otclient/actions/workflows/build-vcpkg.yml/badge.svg)](https://github.com/edubart/otclient/actions/workflows/build-vcpkg.yml) [![Join the chat at https://gitter.im/edubart/otclient](https://img.shields.io/badge/GITTER-join%20chat-green.svg)](https://gitter.im/edubart/otclient?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) [![Open Source Helpers](https://www.codetriage.com/edubart/otclient/badges/users.svg)](https://www.codetriage.com/edubart/otclient)
 
 ### What is otclient?

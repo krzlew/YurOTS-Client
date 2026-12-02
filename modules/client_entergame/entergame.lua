@@ -115,13 +115,14 @@ function EnterGame.init()
   local account = g_settings.get('account')
   local password = g_settings.get('password')
   local host = g_settings.get('host')
+  if not host or host == '' then host = '127.0.0.1' end
   local port = g_settings.get('port')
   local stayLogged = g_settings.getBoolean('staylogged')
   local autologin = g_settings.getBoolean('autologin')
   local clientVersion = g_settings.getInteger('client-version')
-  if clientVersion == 0 then clientVersion = 1074 end
+  if clientVersion == 0 then clientVersion = 760 end
 
-  if port == nil or port == 0 then port = 7171 end
+  if port == nil or port == 0 or port == '' then port = 7171 end
 
   EnterGame.setAccountName(account)
   EnterGame.setPassword(password)
