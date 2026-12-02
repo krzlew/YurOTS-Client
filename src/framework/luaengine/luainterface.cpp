@@ -30,6 +30,17 @@
 
 LuaInterface g_lua;
 
+namespace {
+// Newer LuaJIT can call into C (e.g. __gc finalizers) on a lua_State other than the main one,
+// so every entry point from Lua points g_lua at the calling state while it runs.
+struct LuaStateGuard {
+    lua_State*& ref;
+    lua_State* saved;
+    LuaStateGuard(lua_State*& r, lua_State* L) : ref(r), saved(r) { ref = L; }
+    ~LuaStateGuard() { ref = saved; }
+};
+}
+
 LuaInterface::LuaInterface()
 {
     L = nullptr;
@@ -548,6 +559,7 @@ int LuaInterface::newSandboxEnv()
 
 int LuaInterface::luaScriptLoader(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     // loads the script as a function
     std::string fileName = g_lua.popString();
 
@@ -562,6 +574,7 @@ int LuaInterface::luaScriptLoader(lua_State* L)
 
 int LuaInterface::lua_dofile(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     std::string file = g_lua.popString();
 
     try {
@@ -577,6 +590,7 @@ int LuaInterface::lua_dofile(lua_State* L)
 
 int LuaInterface::lua_dofiles(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     std::string contains = "";
     if(g_lua.getTop() > 2) {
         contains = g_lua.popString();
@@ -595,6 +609,7 @@ int LuaInterface::lua_dofiles(lua_State* L)
 
 int LuaInterface::lua_loadfile(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     std::string fileName = g_lua.popString();
 
     try {
@@ -610,6 +625,7 @@ int LuaInterface::lua_loadfile(lua_State* L)
 
 int LuaInterface::luaErrorHandler(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     // pops the error message
     auto error = g_lua.popString();
 
@@ -624,6 +640,7 @@ int LuaInterface::luaErrorHandler(lua_State* L)
 
 int LuaInterface::luaCppFunctionCallback(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     // retrieves function pointer from userdata
     auto funcPtr = static_cast<LuaCppFunctionPtr*>(g_lua.popUpvalueUserdata());
     assert(funcPtr);
@@ -650,6 +667,7 @@ int LuaInterface::luaCppFunctionCallback(lua_State* L)
 
 int LuaInterface::luaCollectCppFunction(lua_State* L)
 {
+    LuaStateGuard guard(g_lua.L, L);
     auto funcPtr = static_cast<LuaCppFunctionPtr*>(g_lua.popUserdata());
     assert(funcPtr);
     funcPtr->reset();
